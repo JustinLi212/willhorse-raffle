@@ -8,12 +8,15 @@ var exploded_horses: Array[Horse]
 
 @onready var standing_container: VBoxContainer = $ScrollContainer/StandingContainer
 @onready var winning_horse: Sprite2D = $WinningHorse
+@onready var name_label: Label = $WinningHorse/NameLabel
 
 func _ready() -> void:
 	EventBus.race_ended.connect(display_standings)
 
 func display_standings() -> void:
-	winning_horse.texture = winners.get(0).stats.horse_image
+	if winners:
+		winning_horse.texture = winners.get(0).stats.horse_image
+		name_label.text = winners.get(0).stats.horse_name
 	
 	for standing in standing_container.get_children():
 		standing.queue_free()

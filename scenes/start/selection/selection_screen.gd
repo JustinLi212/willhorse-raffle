@@ -27,6 +27,7 @@ var list_to_edit: ListData
 
 func _ready() -> void:
 	refresh_lists()
+	is_list_selected = (GameManager.current_data != null)
 
 
 func _on_next_button_pressed() -> void:
@@ -144,3 +145,13 @@ func update_is_selected_variable() -> void:
 			entry.is_selected = true
 		else:
 			entry.is_selected = false
+
+
+func _on_option_button_item_selected(index: int) -> void:
+	var old_delimiter: String = list_to_edit.list_delimiter
+	match index:
+		Delimiter.NEW_LINE: list_to_edit.list_delimiter = "\n"
+		Delimiter.COMMA: list_to_edit.list_delimiter = ","
+		Delimiter.SEMICOLON: list_to_edit.list_delimiter = ";"
+		Delimiter.SPACE: list_to_edit.list_delimiter = " "
+	text_edit.text = text_edit.text.replace(old_delimiter, list_to_edit.list_delimiter)
