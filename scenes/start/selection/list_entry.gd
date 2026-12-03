@@ -64,4 +64,5 @@ func update_border() -> void:
 	stylebox.border_width_right = SELECTED_WIDTH if is_selected else UNSELECTED_WIDTH
 	stylebox.border_width_bottom = SELECTED_WIDTH if is_selected else UNSELECTED_WIDTH
 	stylebox.border_color = Color.WHITE if is_selected else Color.WEB_GRAY
+	stylebox.bg_color = Color.BLACK if is_selected else Color(0.089, 0.089, 0.089, 1.0)
 	add_theme_stylebox_override("panel", stylebox)

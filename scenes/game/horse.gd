@@ -12,8 +12,7 @@ var run_timer: float = 0.0
 
 @onready var horse_sprite: Sprite2D = $HorseSprite
 @onready var explosion: AnimatedSprite2D = $Explosion
-@onready var panel: Panel = $Panel
-@onready var name_label: Label = $Panel/NameLabel
+@onready var name_label: Label = $NameLabel
 @onready var finish_raycast: RayCast2D = $FinishRaycast
 @onready var speed_change_timer: Timer = $SpeedChangeTimer
 
@@ -61,7 +60,7 @@ func finish_race() -> void:
 
 func explode():
 	horse_sprite.visible = false
-	panel.visible = false
+	name_label.visible = false
 	
 	has_exploded = true
 	explosion.visible = true
@@ -77,8 +76,12 @@ func explode():
 func randomize_speed() -> void:
 	if has_exploded:
 		return
-	speed = randf_range(MIN_SPEED, MAX_SPEED)
-	speed_change_timer.wait_time = randf_range(2.0, 5.0)
+	var new_time := randf_range(2.0, 5.0)
+	var new_speed := randf_range(MIN_SPEED, MAX_SPEED)
+	
+	speed_change_timer.wait_time = new_time
+	var speed_tween := create_tween()
+	speed_tween.tween_property(self, "speed", new_speed, new_time / 2)
 	maybe_explode()
 
 

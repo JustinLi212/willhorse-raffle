@@ -45,4 +45,4 @@ text = "1. willhorse"
 layout_mode = 2
 size_flags_horizontal = 10
 theme_override_font_sizes/font_size = 32
-text = "00:12:34"
+text = "00:12.345"

@@ -27,4 +27,4 @@ static func convert_ms_to_time_string(time_ms: int) -> String:
 	var ms := time_ms % 1000
 	var sec := (time_ms / 1000) % 60
 	var mins := time_ms / 60_000
-	return "%02d:%02d:%03d" % [mins, sec, ms]
+	return "%02d:%02d.%03d" % [mins, sec, ms]
